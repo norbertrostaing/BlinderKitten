@@ -33,8 +33,10 @@ public:
                         CL_LOADCONTENTWITHTRACKING,
                         CL_FLASH_PRESS, CL_FLASH_RELEASE, CL_SWOP_PRESS, CL_SWOP_RELEASE,
                         CL_SPEED_FIXED,
-                        CL_SPEED_MULT, CL_SIZE_MULT, CL_SPEED_MULT_FIXED, CL_SIZE_MULT_FIXED
+                        CL_SPEED_MULT, CL_SIZE_MULT, CL_SPEED_MULT_FIXED, CL_SIZE_MULT_FIXED,
+                        CL_RECORD, CL_MERGE, CL_REPLACE, CL_TEMP_MERGE, CL_TEMP_MERGE_TRACKED
     };
+
     ActionType actionType;
     BoolParameter* useMainConductor;
     IntParameter* cuelistId;

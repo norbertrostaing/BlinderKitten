@@ -12,6 +12,9 @@
 #include "../Cuelist/Cuelist.h"
 #include "../../Brain.h"
 #include "BKEngine.h"
+#include "../../UserInputManager.h"
+#include "../DataTransferManager/DataTransferManager.h"
+#include "../Programmer/Programmer.h"
 
 CuelistAction::CuelistAction(var params) :
     Action(params)
@@ -413,6 +416,54 @@ void CuelistAction::setValueInternal(var value, String origin, int incrementInde
     case CL_SIZE_MULT_FIXED:
         if (val == 1) {
             target->sizeMultiplier->setValue(multFixed->floatValue());
+        }
+        break;
+
+    case CL_RECORD:
+        if (val == 1) {
+            Programmer* p = UserInputManager::getInstance()->getProgrammer(true);
+            DataTransferManager::getInstance()->sourceType->setValueWithData("programmer");
+            DataTransferManager::getInstance()->sourceId->setValue(p->id->floatValue());
+            DataTransferManager::getInstance()->targetType->setValueWithData("cuelist");
+            DataTransferManager::getInstance()->targetUserId->setValue(target->id->floatValue());
+            DataTransferManager::getInstance()->cuelistCopyMode->setValueWithData("add");
+            DataTransferManager::getInstance()->execute();
+        }
+        break;
+
+    case CL_MERGE:
+        if (val == 1) {
+            Programmer* p = UserInputManager::getInstance()->getProgrammer(true);
+            if (target->cueA != nullptr) {
+                target->cueA->mergeContent(p);
+            }
+        }
+        break;
+
+    case CL_REPLACE:
+        if (val == 1) {
+            Programmer* p = UserInputManager::getInstance()->getProgrammer(true);
+            if (target->cueA != nullptr) {
+                target->cueA->replaceContent(p);
+            }
+        }
+        break;
+
+    case CL_TEMP_MERGE:
+        if (val == 1) {
+            Programmer* p = UserInputManager::getInstance()->getProgrammer(true);
+            if (target->cueA != nullptr) {
+                target->tempMergeProgrammer(p, false);
+            }
+        }
+        break;
+
+    case CL_TEMP_MERGE_TRACKED:
+        if (val == 1) {
+            Programmer* p = UserInputManager::getInstance()->getProgrammer(true);
+            if (target->cueA != nullptr) {
+                target->tempMergeProgrammer(p, true);
+            }
         }
         break;
 

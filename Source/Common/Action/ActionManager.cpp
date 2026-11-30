@@ -75,8 +75,16 @@ ActionFactory::ActionFactory()
     defs.add(Factory<Action>::Definition::createDef("Cuelist", "Down fade", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_DOWNFADE));
     defs.add(Factory<Action>::Definition::createDef("Cuelist", "Load content", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_LOADCONTENT));
     defs.add(Factory<Action>::Definition::createDef("Cuelist", "Load content with tracking", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_LOADCONTENTWITHTRACKING));
+    
+    defs.add(Factory<Action>::Definition::createDef("Cuelist", "Record", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_RECORD));
+    defs.add(Factory<Action>::Definition::createDef("Cuelist", "Merge", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_MERGE));
+    defs.add(Factory<Action>::Definition::createDef("Cuelist", "Replace", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_REPLACE));
     defs.add(Factory<Action>::Definition::createDef("Cuelist", "Insert before", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_INSERTBEFORE));
     defs.add(Factory<Action>::Definition::createDef("Cuelist", "Insert after", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_INSERTAFTER));
+
+    defs.add(Factory<Action>::Definition::createDef("Cuelist", "Temp merge", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_TEMP_MERGE));
+    defs.add(Factory<Action>::Definition::createDef("Cuelist", "Temp merge tracked", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_TEMP_MERGE_TRACKED));
+
     defs.add(Factory<Action>::Definition::createDef("Cuelist", "Take selection", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_TAKESELECTION));
     defs.add(Factory<Action>::Definition::createDef("Cuelist", "Go and add timecode", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_GO_ADD_TIMECODE));
     defs.add(Factory<Action>::Definition::createDef("Cuelist", "Go and replace timecode", &CuelistAction::create)->addParam("actionType", CuelistAction::CL_GO_REPLACE_TIMECODE));
