@@ -65,6 +65,7 @@ DMXInterface::DMXInterface() :
 
 DMXInterface::~DMXInterface()
 {
+	if (dmxDevice != nullptr) dmxDevice->clearDevice();
 	tester = nullptr;
 }
 
@@ -133,6 +134,7 @@ void DMXInterface::setCurrentDMXDevice(DMXDevice* d)
 		dmxDevice->enabled = enabled->boolValue();
 		dmxDevice->addDMXDeviceListener(this);
 		addChildControllableContainer(dmxDevice.get());
+		dmxDevice->activateSendingThread();
 		//dmxConnected->setValue(true);
 	}
 }

@@ -24,6 +24,7 @@ DMXOpenUSBDevice::DMXOpenUSBDevice() :
 
 DMXOpenUSBDevice::~DMXOpenUSBDevice()
 {
+	clearDevice();
 }
 
 void DMXOpenUSBDevice::setPortConfig()

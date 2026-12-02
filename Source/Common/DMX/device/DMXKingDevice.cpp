@@ -24,6 +24,7 @@ DMXKingDevice::DMXKingDevice() :
 
 DMXKingDevice::~DMXKingDevice()
 {
+	clearDevice();
 	if (DMXKingManager::getInstanceWithoutCreating())
 	{
 		DMXKingManager::getInstance()->unregisterDevice(this);

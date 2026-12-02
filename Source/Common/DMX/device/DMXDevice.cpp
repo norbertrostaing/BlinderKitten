@@ -37,13 +37,13 @@ DMXDevice::DMXDevice(const String& name, Type _type, bool canReceive) :
 	alwaysSend = outputCC->addBoolParameter("Always Send", "If checked, the device will always send the stored values to the constant rate set by the target rate parameter.\nIf you experience some lags, try unchecking this option.", true);
 	targetRate = outputCC->addIntParameter("Target send rate", "If fixed rate is checked, this is the frequency in Hz of the sending rate", 40, 1, 100);
 	
-	if (alwaysSend->boolValue()) startThread(juce::Thread::Priority::highest);
+	// The owner starts the sender after the derived device is fully constructed.
 }
 
 DMXDevice::~DMXDevice()
 {
+	clearDevice();
 	if (DMXManager::getInstanceWithoutCreating() != nullptr) DMXManager::getInstance()->removeDMXManagerListener(this);
-	stopThread(100);
 }
 
 void DMXDevice::setConnected(bool value)
@@ -103,9 +103,18 @@ void DMXDevice::sendDMXValues()
 }
 
 
+void DMXDevice::activateSendingThread()
+{
+	const ScopedLock lock(sendingThreadLock);
+	sendingThreadAllowed = true;
+	if (alwaysSend->boolValue()) startThread(juce::Thread::Priority::highest);
+}
+
 void DMXDevice::clearDevice()
 {
-	stopThread(100);
+	const ScopedLock lock(sendingThreadLock);
+	sendingThreadAllowed = false;
+	stopThread(-1);
 }
 
 DMXDevice* DMXDevice::create(Type type)
@@ -154,8 +163,11 @@ void DMXDevice::onControllableFeedbackUpdate(ControllableContainer* cc, Controll
 	{
 		if (c == alwaysSend) targetRate->setEnabled(alwaysSend->boolValue());
 
+		const ScopedLock lock(sendingThreadLock);
+		if (!sendingThreadAllowed) return;
+
 		if (alwaysSend->boolValue()) startThread(juce::Thread::Priority::highest);
-		else stopThread(100);
+		else stopThread(-1);
 	}
 }
 

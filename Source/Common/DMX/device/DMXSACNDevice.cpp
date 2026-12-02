@@ -26,6 +26,7 @@ DMXSACNDevice::DMXSACNDevice()
 
 DMXSACNDevice::~DMXSACNDevice()
 {
+    clearDevice();
     socket->shutdown();
 }
 

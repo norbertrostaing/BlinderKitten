@@ -43,6 +43,7 @@ public:
 
 	void setDMXValuesIn(int numChannels, uint8* values);
 
+	void activateSendingThread();
 	virtual void clearDevice();
 	
 	static DMXDevice * create(Type type);
@@ -65,6 +66,10 @@ public:
 	ListenerList<DMXDeviceListener> dmxDeviceListeners;
 	void addDMXDeviceListener(DMXDeviceListener* newListener) { dmxDeviceListeners.add(newListener); }
 	void removeDMXDeviceListener(DMXDeviceListener* listener) { dmxDeviceListeners.remove(listener); }
+
+private:
+	CriticalSection sendingThreadLock;
+	bool sendingThreadAllowed = false;
 
 	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DMXDevice)
 

@@ -15,6 +15,7 @@ DMXEuroliteDevice::DMXEuroliteDevice() :
 
 DMXEuroliteDevice::~DMXEuroliteDevice()
 {
+	clearDevice();
 }
 
 void DMXEuroliteDevice::setPortConfig()

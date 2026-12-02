@@ -18,6 +18,7 @@ DMXEnttecProDevice::DMXEnttecProDevice() :
 
 DMXEnttecProDevice::~DMXEnttecProDevice()
 {
+	clearDevice();
 }
 
 void DMXEnttecProDevice::setPortConfig()

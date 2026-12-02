@@ -19,6 +19,7 @@ DMXSerialDevice::DMXSerialDevice(const String &name, Type type, bool canReceive)
 
 DMXSerialDevice::~DMXSerialDevice()
 {
+	clearDevice();
 	if (SerialManager::getInstanceWithoutCreating() != nullptr)
 	{
 		SerialManager::getInstance()->removeSerialManagerListener(this);

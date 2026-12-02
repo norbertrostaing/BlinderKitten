@@ -160,6 +160,7 @@ DMXArtNetDevice::DMXArtNetDevice() :
 
 DMXArtNetDevice::~DMXArtNetDevice()
 {
+	clearDevice();
 	if (Engine::mainEngine != nullptr) Engine::mainEngine->removeEngineListener(this);
 	Brain::getInstance()->syncedArtnetDevices.removeAllInstancesOf(this);
 }
