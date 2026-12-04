@@ -29,7 +29,7 @@ public:
 
     float startValue();
     float endValue();
-    float valueAt(double ratio, double baseVal);
+    float valueAt(double ratio, double baseVal, double scale = 1., double offset = 0.);
 
     int64 TSInit = 0;
     int64 TSStart = 0;

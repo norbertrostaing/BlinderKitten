@@ -1279,12 +1279,9 @@ float Cuelist::applyToChannel(SubFixtureChannel* fc, float currentVal, double no
 
 	float valueFrom = currentVal;
 	float valueTo = currentVal;
-	float ratioBegin = 0;
-	float ratioEnd = 1;
 
 	if (cv->startValue() >= 0) {
 		valueFrom = cv->startValue();
-		ratioBegin = 1;
 	}
 	if (cv->endValue() >= 0) { 
 		valueTo = cv->endValue(); 
@@ -1335,22 +1332,16 @@ float Cuelist::applyToChannel(SubFixtureChannel* fc, float currentVal, double no
 	}
 	cv->value = newValue;
 
-	float faderUse = jmap(transition, 0.0f, 1.0f, ratioBegin, ratioEnd);
-	faderLevel = jmap(faderUse, 0.f,1.f, 1.0f, faderLevel);
-
-	if (HTP) {
-		newValue *= faderLevel;
-	}
-	else {
-		if (!isFlashing || flashWithLtpLevel->boolValue()) {
-			if (absoluteLTPValue->boolValue()) {
-				newValue *= faderLevel;
-			}
-			else {
-				newValue = jmap(faderLevel, currentVal, newValue);
-			}
-			//localValue = jmap(transition,0.f,1.f,localValueNoFade, localValue);
+	// Apply the master to the defined path values, not to the underlying layer.
+	if (HTP || !isFlashing || flashWithLtpLevel->boolValue()) {
+		if (HTP || absoluteLTPValue->boolValue()) {
+			newValue = cv->valueAt(transition, currentVal, faderLevel);
 		}
+		else {
+			newValue = cv->valueAt(transition, currentVal, faderLevel, currentVal * (1.0f - faderLevel));
+		}
+	}
+	if (!HTP) {
 		clearLiveCV = clearLiveCV || faderLevel < 1;
 	}
 
