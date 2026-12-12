@@ -47,7 +47,6 @@ FixturePatchCorrection::FixturePatchCorrection(var params) :
 	offsetValue = addFloatParameter("Offset", "add an offset to the output", 0, -1, 1);
 	addChildControllableContainer(&curve);
 	isOn = true;
-	
 };
 
 FixturePatchCorrection::~FixturePatchCorrection()
@@ -60,6 +59,12 @@ void FixturePatchCorrection::onContainerParameterChangedInternal(Parameter* p) {
 		return; // bug au load
 	}
 	updateCorrection();
+}
+
+void FixturePatchCorrection::onControllableFeedbackUpdateInternal(ControllableContainer* cc, Controllable* c) {
+	if (cc == &curve) {
+		updateCorrection();
+	}
 }
 
 void FixturePatchCorrection::updateCorrection()

@@ -29,7 +29,8 @@ class FixturePatchCorrection:
 
     bool isOn = false;
 
-    void onContainerParameterChangedInternal(Parameter* p);
+    void onContainerParameterChangedInternal(Parameter* p) override;
+    void onControllableFeedbackUpdateInternal(ControllableContainer* cc, Controllable* c) override;
     void updateCorrection();
     void afterLoadJSONDataInternal() override;
 
