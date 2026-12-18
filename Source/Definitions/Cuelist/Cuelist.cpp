@@ -884,8 +884,14 @@ void Cuelist::go(Cue* c, float forcedDelay, float forcedFade) {
 						SubFixtureChannel* sfcDimmer = sfc->parentSubFixture->channelsMap.getReference(dimmerCT);
 						bool canMove = true;
 						int64 moveAfter = now;
-						if (activeValues.contains(sfcDimmer) && activeValues.getReference(sfcDimmer)!= nullptr) {
-							if (activeValues.getReference(sfcDimmer)->endValue() >= 0) canMove = false;
+						if (activeValues.contains(sfcDimmer) && activeValues.getReference(sfcDimmer) != nullptr) {
+							std::shared_ptr<ChannelValue> cvDim = activeValues.getReference(sfcDimmer);
+							if (cvDim->endValue() > 0) {
+								canMove = false;
+							}
+							else {
+								moveAfter = jmax(moveAfter, cvDim->TSEnd);
+							}
 						}
 						if (newActiveValues.contains(sfcDimmer) && newActiveValues.getReference(sfcDimmer) != nullptr) {
 							std::shared_ptr<ChannelValue> cvDim = newActiveValues.getReference(sfcDimmer);
@@ -894,11 +900,18 @@ void Cuelist::go(Cue* c, float forcedDelay, float forcedFade) {
 							}
 							else {
 								canMove = true;
-								moveAfter = cvDim->TSEnd;
+								moveAfter = jmax((int64)now, cvDim->TSEnd);
 							}
 						}
 						if (canMove) {
 							moveAfter += cv->moveInBlackDelay*1000.0;
+							if (newActiveValues.contains(sfc)) {
+								std::shared_ptr<ChannelValue> newCV = newActiveValues.getReference(sfc);
+								if (newCV != nullptr) {
+									if (newCV->endValue() != -1 || newCV->parentCommand != nullptr) continue;
+									moveAfter = jmax(moveAfter, newCV->TSStart);
+								}
+							}
 							cv->TSInit = moveAfter;
 							cv->TSStart = moveAfter;
 							cv->TSEnd = moveAfter;
@@ -906,7 +919,7 @@ void Cuelist::go(Cue* c, float forcedDelay, float forcedFade) {
 							if (activeValues.contains(sfc)) {
 								std::shared_ptr<ChannelValue> currentCV = activeValues.getReference(sfc);
 								if (currentCV.get() != nullptr) {
-									cv->values.set(0, currentCV->endValue());
+									cv->values.set(0, currentCV->value);
 								}
 							}
 							newActiveValues.set(sfc, cv);
